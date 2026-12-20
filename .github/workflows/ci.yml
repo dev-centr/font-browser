@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  test-and-build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dlang-community/setup-dlang@v1
+        with:
+          compiler: ldc-latest
+      - name: Run unit tests
+        run: dub test --compiler=ldc2 --config=application
+      - name: Build application (POSIX)
+        if: runner.os == 'Linux'
+        run: dub build --config=application --compiler=ldc2 --build=release
+      - name: Build windowed (Windows)
+        if: runner.os == 'Windows'
+        run: dub build --config=windowed --compiler=ldc2 --build=release

@@ -1,0 +1,11 @@
+= Changelog
+
+== v0.1.0 — 2026-12-20
+
+* Initial release of standalone DevCentr Font Browser.
+* Multi-warehouse catalog (Installed OS fonts, Google Fonts, Nerd Fonts, Fontshare).
+* Live specimen previewer with size presets, bold toggle, and `0O 1lI 8B` clarity check.
+* Stack-tailored **Install to Project** self-hosting guides (`@fontsource`, D/DUB `registerUiFontFamily`, Rust `include_bytes!`, CSS `@font-face`).
+* Bidirectional `protorpc` IPC (`proto/font_browser.proto`, `pipe://devcentr-vibrato-fonts` on Windows, `unix://` on POSIX, `mem://` tests) for live Vibrato UI apply and surgical code-block font replacement.
+* DX12 GPU Vello native Win32 host (`DXGI_SCALING_NONE`), bundled Google Sans typography, multi-size `font-browser.ico`, and SVG brand marks.
+* FreeCLI-style CLI with `--json` (`warehouses`, `installed`, `search`, `guide`, `--self-test`, `--dump-shots`, `--version`).

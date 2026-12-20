@@ -1,0 +1,9 @@
+app {
+    id "dev-centr.font-browser"
+    name "DevCentr Font Browser"
+    version "0.1.0"
+    publisher "DevCentr"
+    install_dir "FontBrowser"
+    exe "FontBrowser.exe"
+    icon "assets/icons/font-browser.ico"
+}

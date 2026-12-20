@@ -1,0 +1,38 @@
+= DevCentr Font Browser
+:toc:
+
+Standalone multi-warehouse font previewer, installer, and bidirectional Protobuf/gRPC companion for DevCentr Vibrato.
+
+== Features
+
+* Aggregates **Installed** OS fonts, **Google Fonts**, **Nerd Fonts**, and **Fontshare**.
+* Live specimen preview with size presets, bold toggle, pangram, and `0O 1lI 8B` clarity check.
+* **Install to Machine** (opens warehouse download surface for uninstalled fonts).
+* **Install to Project** generates stack-tailored self-hosting instructions (Node/Astro/Next/Solid/React, D/DUB `dew`/`dui`, Rust/Cargo, generic CSS `@font-face`).
+* Bidirectional `protorpc` IPC (`pipe://devcentr-vibrato-fonts` on Windows, `unix://` on POSIX, matching `proto/font_browser.proto`) for live Vibrato UI font apply and surgical **"Apply to Code Block"** edits.
+* DX12 GPU Vello rendering (zero-stretch `DXGI_SCALING_NONE`) with GDI DIB fallback and `DuiEngineDefaults` support.
+
+== CLI (`--json`)
+
+[source,powershell]
+----
+FontBrowser warehouses --json
+FontBrowser installed --json
+FontBrowser search jetbrains --json
+FontBrowser guide "JetBrains Mono" Z:\code\github.com\dev-centr\vibrato\app --json
+FontBrowser --self-test
+FontBrowser --dump-shots=C:\path\to\shots
+FontBrowser --version
+----
+
+== Build
+
+[source,powershell]
+----
+dub test --compiler=ldc2 --config=application
+dub build --config=windowed --compiler=ldc2 --build=release
+----
+
+== License
+
+MIT — see link:LICENSE[LICENSE].

@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package devcentr.fontbrowser.v1;
+
+message Empty {}
+
+message Ack {
+  bool ok = 1;
+  string message = 2;
+}
+
+message ActiveProjectInfo {
+  string repo_path = 1;
+  string project_name = 2;
+  string detected_stack = 3;
+  bool is_dark = 4;
+  float user_zoom = 5;
+}
+
+message ApplyFontRequest {
+  string font_family = 1;
+}
+
+message ProjectFontRequest {
+  string font_family = 1;
+  string project_path = 2;
+}
+
+message ProjectInstallGuide {
+  string stack_label = 1;
+  string summary = 2;
+  string commands = 3;
+  string snippet = 4;
+}
+
+message CodeFontContext {
+  string project_path = 1;
+  string file_path = 2;
+  uint32 line_number = 3;
+  string current_font = 4;
+}
+
+message EditorFontPatch {
+  string file_path = 1;
+  uint32 line_number = 2;
+  string old_font = 3;
+  string new_font = 4;
+}
+
+message ActionResult {
+  bool ok = 1;
+  string message = 2;
+}
+
+service FontBrowserBridge {
+  rpc GetActiveProject(Empty) returns (ActiveProjectInfo);
+  rpc NotifyProjectChanged(ActiveProjectInfo) returns (Ack);
+  rpc ApplyUiFont(ApplyFontRequest) returns (ActionResult);
+  rpc RequestProjectInstallGuide(ProjectFontRequest) returns (ProjectInstallGuide);
+  rpc OpenForCodeFontBlock(CodeFontContext) returns (Ack);
+  rpc ApplyFontToEditorSelection(EditorFontPatch) returns (ActionResult);
+}
