@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="fbMarkTitle fbMarkDesc">
+  <title id="fbMarkTitle">Font Browser</title>
+  <desc id="fbMarkDesc">Paired editorial serif uppercase A and humanist double-story lowercase a framed by precision foundry specimen brackets on a deep obsidian app tile.</desc>
+  <defs>
+    <linearGradient id="fbTile" x1="0" y1="0" x2="0" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1E2028"/>
+      <stop offset="0.55" stop-color="#16171C"/>
+      <stop offset="1" stop-color="#0F1014"/>
+    </linearGradient>
+    <linearGradient id="fbRim" x1="0" y1="0" x2="0" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3C414E"/>
+      <stop offset="0.5" stop-color="#2A2D36"/>
+      <stop offset="1" stop-color="#1F2229"/>
+    </linearGradient>
+    <linearGradient id="fbIvory" x1="0" y1="24" x2="0" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="fbAmber" x1="0" y1="40" x2="0" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBBF24"/>
+      <stop offset="0.45" stop-color="#F59E0B"/>
+      <stop offset="1" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="fbBracket" x1="0" y1="12" x2="0" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#646C7E"/>
+      <stop offset="1" stop-color="#454B59"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep obsidian rounded-square app tile with subtle rim -->
+  <rect width="128" height="128" rx="28" fill="url(#fbTile)"/>
+  <rect x="1" y="1" width="126" height="126" rx="27" fill="none" stroke="url(#fbRim)" stroke-width="2"/>
+
+  <!-- Centered specimen mark (shared geometry with font-browser-glyph.svg) -->
+  <g transform="translate(12.8 12.8) scale(0.8)">
+    <path d="M 6.0,31.0 L 6.0,16.0 Q 6.0,12.0 10.0,12.0 L 27.0,12.0 L 27.0,17.8 L 13.0,17.8 Q 11.8,17.8 11.8,19.0 L 11.8,31.0 Z M 101.0,12.0 L 118.0,12.0 Q 122.0,12.0 122.0,16.0 L 122.0,31.0 L 116.2,31.0 L 116.2,19.0 Q 116.2,17.8 115.0,17.8 L 101.0,17.8 Z M 6.0,97.0 L 6.0,112.0 Q 6.0,116.0 10.0,116.0 L 27.0,116.0 L 27.0,110.2 L 13.0,110.2 Q 11.8,110.2 11.8,109.0 L 11.8,97.0 Z M 101.0,116.0 L 118.0,116.0 Q 122.0,116.0 122.0,112.0 L 122.0,97.0 L 116.2,97.0 L 116.2,109.0 Q 116.2,110.2 115.0,110.2 L 101.0,110.2 Z" fill="url(#fbBracket)"/>
+    <rect x="16.3" y="95.8" width="49.2" height="4.0" rx="2.0" fill="#646C7E"/>
+    <rect x="70.6" y="95.8" width="39.9" height="4.0" rx="2.0" fill="#F59E0B"/>
+    <path d="M 38.80,26.00 L 43.20,26.00 L 59.87,80.40 Q 62.80,84.40 66.00,84.40 L 66.00,88.00 L 46.40,88.00 L 46.40,84.40 Q 49.00,84.40 47.47,80.40 L 44.22,69.80 L 32.18,69.80 L 28.93,80.40 Q 27.20,84.40 30.20,84.40 L 30.20,88.00 L 15.80,88.00 L 15.80,84.40 Q 19.20,84.40 22.13,80.40 Z M 38.20,50.15 L 42.75,65.00 L 33.65,65.00 Z" fill="url(#fbIvory)" fill-rule="evenodd"/>
+    <path d="M 73.30,56.40 C 73.50,46.40 81.10,40.60 91.70,40.60 C 105.70,40.60 110.50,46.80 110.50,58.00 L 110.50,88.00 L 101.30,88.00 L 101.30,83.40 C 98.10,87.60 84.30,89.30 79.90,89.30 C 73.10,89.30 69.70,83.80 69.70,76.60 C 69.70,68.20 75.30,63.00 86.70,62.00 L 100.70,60.60 L 100.70,58.20 C 100.70,52.20 96.30,49.20 91.10,49.20 C 86.70,49.20 83.30,51.60 82.70,56.40 Z M 100.70,68.00 L 87.50,69.10 C 82.50,69.60 79.50,72.00 79.50,75.40 C 79.50,79.80 82.30,82.00 86.50,82.00 C 92.30,82.00 100.70,79.00 100.70,73.80 Z" fill="url(#fbAmber)" fill-rule="evenodd"/>
+  </g>
+</svg>
