@@ -13,7 +13,7 @@ importPaths "source"
 stringImportPaths "."
 copyFiles "assets/fonts" "assets/icons/font-browser.ico"
 
-dependency "dui" version="~>0.1.23"
+dependency "dui" version="~>0.2.0"
 dependency "dew" version="~>0.1.23"
 dependency "protorpc" version="~>0.1.1"
 dependency "tgc" version="~>0.2.0"

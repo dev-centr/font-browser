@@ -10,7 +10,11 @@ module font_browser.ui;
 
 import dew;
 import dui;
-import dui.components : Badge, BadgeVariant, Card, Label, SearchField, Separator, StyledButton;
+import dui.controls.button : StyledButton;
+import dui.controls.text : SearchField;
+import dui.display.badge : Badge, BadgeVariant;
+import dui.display.text : Label;
+import dui.layout.stack : Card, Separator;
 import dui.icons_lucide;
 import dui.theme : ButtonVariant, LabelStyle, ThemeMode;
 import dui.theme_paint : hintSurface, SurfaceRole;
