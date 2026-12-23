@@ -1,5 +1,9 @@
 = Changelog
 
+== v0.1.1 — 2026-12-23
+
+* Updated `dui` and `dew` to registry `~>0.1.23`.
+
 == v0.1.0 — 2026-12-20
 
 * Initial release of standalone DevCentr Font Browser.
