@@ -263,6 +263,8 @@ final class GdiDibBackend : RenderBackend
         resize(w, h);
         if (bits is null)
             return;
+        static if (__traits(compiles, applyDuiRasterPolicy(list.renderPolicy)))
+            applyDuiRasterPolicy(list.renderPolicy);
         if (list.hasClearColor)
             clearColor = list.clearColor;
         const uint bg = (cast(uint) clearColor.r << 16) | (cast(uint) clearColor.g << 8) | clearColor.b;
@@ -297,7 +299,7 @@ final class GdiDibBackend : RenderBackend
                     cmd.color.r, cmd.color.g, cmd.color.b, cmd.color.a);
                 break;
             case DrawOp.StrokeCircle:
-                strokeCircleRaster(surf, cmd.x, cmd.y, cmd.param, max(1.0f, cmd.cornerRadius),
+                strokeCircleRaster(surf, cmd.x, cmd.y, cmd.w, max(1.0f, cmd.param),
                     cmd.color.r, cmd.color.g, cmd.color.b, cmd.color.a);
                 break;
             case DrawOp.Line:
