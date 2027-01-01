@@ -1,5 +1,11 @@
 = Changelog
 
+== 2026-12-31
+
+=== Depend on dui 0.8.15 and dew 0.1.31
+
+* Bumped the DUB pins to `dui` `~>0.8.15` and `dew` `~>0.1.31`.
+
 == v0.1.1 — 2026-12-23
 
 * Updated `dui` and `dew` to registry `~>0.1.23`.
