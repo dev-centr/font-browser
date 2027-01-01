@@ -16,6 +16,8 @@ import std.json : JSONValue;
 import std.path : baseName, buildPath;
 import std.stdio : stdout, writeln;
 import std.string : startsWith, strip;
+import dui.cli_launch : CliLaunchSpec;
+import dui.window.cli_launch_window : cliLaunchNoticeFlag, runCliWithLaunchWindow;
 
 enum string appVersion = import("VERSION").strip;
 
@@ -23,7 +25,7 @@ private int runCli(string[] args)
 {
     version (Windows)
     {
-        import font_browser.win32_host : attachParentConsoleForCli;
+        import font_browser.cli_console : attachParentConsoleForCli;
         attachParentConsoleForCli();
     }
 
@@ -135,11 +137,34 @@ private string flagValue(string[] args, string prefix) @safe pure nothrow
 
 int main(string[] args)
 {
+    // The notice relaunches this same binary. Handle that before the GUI path.
+    if (args.length > 1 && args[1] == cliLaunchNoticeFlag)
+    {
+        CliLaunchSpec spec;
+        spec.toolName = "Font Browser";
+        spec.designatedGuiTitle = "DevCentr Font Browser";
+        return runCliWithLaunchWindow(spec, () => 0);
+    }
+
     const isSelfTest = hasFlag(args, "--self-test");
     const dumpDir = flagValue(args, "--dump-shots=");
 
     if (!isSelfTest && !dumpDir.length)
     {
+        const cmd = args.length > 1 ? args[1] : "";
+        const cliCommand = cmd == "warehouses" || cmd == "installed" || cmd == "search"
+            || cmd == "guide" || cmd == "--help" || cmd == "-h"
+            || cmd == "--version" || cmd == "-V" || hasFlag(args, "--version") || hasFlag(args, "-V");
+        if (cliCommand)
+        {
+            CliLaunchSpec spec;
+            spec.toolName = "Font Browser";
+            spec.designatedGuiTitle = "DevCentr Font Browser";
+            return runCliWithLaunchWindow(spec, () {
+                const cliRc = runCli(args);
+                return cliRc >= 0 ? cliRc : 0;
+            });
+        }
         const cliRc = runCli(args);
         if (cliRc >= 0)
             return cliRc;
@@ -173,7 +198,7 @@ int main(string[] args)
     {
         version (Windows)
         {
-            import font_browser.win32_host : attachParentConsoleForCli;
+            import font_browser.cli_console : attachParentConsoleForCli;
             attachParentConsoleForCli();
         }
         duiApp.init((ref UiBuilder ui) @trusted => buildFontBrowserRoot(session, duiApp, null),
@@ -193,9 +218,10 @@ int main(string[] args)
 
     if (dumpDir.length)
     {
-        version (Windows)
+        version (FontBrowserHasHost)
         {
-            import font_browser.win32_host : attachParentConsoleForCli, renderOffscreenPng;
+            import font_browser.cli_console : attachParentConsoleForCli;
+            import font_browser.win32_host : renderOffscreenPng;
             attachParentConsoleForCli();
             mkdirRecurse(dumpDir);
 
@@ -218,12 +244,12 @@ int main(string[] args)
         }
         else
         {
-            writeln("--dump-shots is currently implemented on Windows.");
+            writeln("--dump-shots needs the windowed Font Browser build.");
             return 1;
         }
     }
 
-    version (Windows)
+    version (FontBrowserHasHost)
     {
         import font_browser.win32_host : Win32FontHost;
         auto host = new Win32FontHost(&duiApp);
@@ -242,7 +268,7 @@ int main(string[] args)
     }
     else
     {
-        writeln("GUI host is currently implemented on Windows; use CLI subcommands (warehouses, search, installed, guide).");
+        writeln("This build has no window. Use warehouses, search, installed, or guide.");
         return 0;
     }
 }

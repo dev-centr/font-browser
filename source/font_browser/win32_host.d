@@ -36,18 +36,12 @@ private enum UINT RDW_NOERASE_ = 0x0020;
 private enum UINT RDW_UPDATENOW_ = 0x0100;
 
 private extern (Windows) int AddFontResourceExW(LPCWSTR, DWORD, PVOID) nothrow @nogc;
-private extern (Windows) BOOL AttachConsole(DWORD) nothrow @nogc;
 private extern (Windows) HRESULT DwmSetWindowAttribute(HWND, DWORD, LPCVOID, DWORD) nothrow @nogc;
 private extern (Windows) UINT GetDpiForWindow(HWND) nothrow @nogc;
 private extern (Windows) BOOL SetProcessDpiAwarenessContext(void*) nothrow @nogc;
 private extern (Windows) BOOL RedrawWindow(HWND, const(RECT)*, HRGN, UINT) nothrow @nogc;
 
-/// Attach to parent console when invoked with CLI args from a terminal (never pops a new window).
-void attachParentConsoleForCli() @trusted nothrow
-{
-    enum DWORD ATTACH_PARENT_PROCESS_ = 0xFFFFFFFF;
-    AttachConsole(ATTACH_PARENT_PROCESS_);
-}
+public import font_browser.cli_console : attachParentConsoleForCli;
 
 private __gshared bool gFontsLoaded;
 private __gshared HDC gMeasureDc;
@@ -359,6 +353,10 @@ final class GdiDibBackend : RenderBackend
                     cmd.color.r, cmd.color.g, cmd.color.b, cmd.color.a);
                 break;
             case DrawOp.ImageBlit:
+                break;
+            case DrawOp.GlassRegion:
+                fillRoundedRectRaster(surf, cmd.x, cmd.y, cmd.w, cmd.h, cmd.param,
+                    cmd.color.r, cmd.color.g, cmd.color.b, cmd.color.a);
                 break;
             }
         }
