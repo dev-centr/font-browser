@@ -17,7 +17,7 @@ dependency "dui" repository="git+https://github.com/dlang-supplemental/dui.git" 
 dependency "dew" version="~>0.1.31"
 dependency "protorpc" version="~>0.1.1"
 dependency "tgc" version="~>0.2.0"
-dependency "app-essentials" version="~>0.2.0"
+dependency "app-essentials" version="~>0.3.2"
 
 configuration "windowed" {
 	targetType "executable"

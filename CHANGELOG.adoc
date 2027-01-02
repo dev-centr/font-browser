@@ -2,6 +2,10 @@
 
 == 2027-01-01
 
+=== App Updater launch gate
+
+* Uses app-essentials 0.3.2, so launch asks the suite App Updater and Check for updates talks to that service when it is running.
+
 === Pointer cursor on clickable controls
 
 * Hovering font rows, warehouse tabs, and other clickable controls now shows the hand cursor.
